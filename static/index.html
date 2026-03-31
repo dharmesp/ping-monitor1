@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latency Monitor - Network Ping Visualization</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Latency Monitor</h1>
+            <p class="subtitle">Real-time network latency visualization ⚡</p>
+        </header>
+
+        <!-- Add Target Form -->
+        <div class="add-target-section">
+            <h2>Add New Target</h2>
+            <form id="addTargetForm">
+                <div class="form-group">
+                    <label for="targetName">Name (Optional):</label>
+                    <input type="text" id="targetName" placeholder="e.g., My Server">
+                </div>
+                <div class="form-group">
+                    <label for="targetAddress">Address (IP, DNS, or FQDN):</label>
+                    <input type="text" id="targetAddress" placeholder="e.g., 8.8.8.8 or google.com" required>
+                </div>
+                <button type="submit" class="btn-add">➕ Add Target</button>
+            </form>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">Total Targets:</span>
+                <span id="totalTargets" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Last Updated:</span>
+                <span id="lastUpdated" class="status-value">Never</span>
+                <span id="nextRefresh" class="next-refresh-timer"></span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Auto Refresh:</span>
+                <div class="refresh-controls">
+                    <select id="refreshInterval" class="refresh-select">
+                        <option value="2000">⚡ 2 seconds</option>
+                        <option value="5000" selected>🔄 5 seconds</option>
+                        <option value="10000">⏱️ 10 seconds</option>
+                        <option value="30000">🕐 30 seconds</option>
+                        <option value="60000">⏰ 1 minute</option>
+                        <option value="0">⏸️ Paused</option>
+                    </select>
+                    <button id="manualRefresh" class="btn-refresh" title="Refresh Now">🔄</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latency Visualization -->
+        <div class="matrix-section">
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-button active" data-tab="cards">📊 Card View</button>
+                <button class="tab-button" data-tab="table">📋 Table View</button>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-color excellent"></span>
+                    <span>Excellent (&lt;30ms)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color good"></span>
+                    <span>Good (30-100ms)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color fair"></span>
+                    <span>Fair (100-200ms)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color poor"></span>
+                    <span>Poor (200-500ms)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color bad"></span>
+                    <span>Bad (&gt;500ms)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color timeout"></span>
+                    <span>Timeout</span>
+                </div>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="tabContent" class="tab-content">
+                <!-- Card View -->
+                <div id="cardsTab" class="tab-pane active">
+                    <div id="matrixGrid" class="matrix-grid">
+                        <div class="loading">🔄 Loading targets...</div>
+                    </div>
+                </div>
+
+                <!-- Table View -->
+                <div id="tableTab" class="tab-pane">
+                    <div class="table-container">
+                        <table id="matrixTable" class="matrix-table">
+                            <thead>
+                                <tr>
+                                    <th>🎯 Target Name</th>
+                                    <th>📍 Address</th>
+                                    <th>⚡ Latency</th>
+                                    <th>� Trend (15 samples)</th>
+                                    <th>📊 Status</th>
+                                    <th>🕐 Last Updated</th>
+                                    <th>⚙️ Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="matrixTableBody">
+                                <tr>
+                                    <td colspan="7" class="loading">🔄 Loading targets...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error/Success Messages -->
+        <div id="messageContainer" class="message-container"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
